@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎉 ¡GANASTE el Sorteo!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Fredoka+One&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script type="text/javascript">
+   (function(){
+      // Reemplazá 'TU_PUBLIC_KEY' con tu clave pública de EmailJS
+      emailjs.init("t7VHehdCL8HnPnUNe");
+   })();
+</script>
+
+<!-- FONDO Y CONFETTI -->
+<div class="bg-pattern"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+
+<div class="wrapper">
+
+  <!-- LOGO -->
+  <div class="logo-bar">
+    <div class="logo-box">🎮</div>
+    <div class="logo-text">ROBLOX SORTEO</div>
+  </div>
+
+  <!-- BANNER FELICIDADES -->
+  <div class="winner-banner">
+    <span class="trophy-icon">🏆</span>
+
+    <div class="felicidades-text">¡¡ FELICIDADES !!</div>
+
+    <div class="winner-subtitle">
+      ¡Fuiste seleccionado/a como <span>GANADOR/A</span> del sorteo oficial!<br>
+      Completá el formulario para reclamar tu premio 🎁
+    </div>
+
+    <div class="badge-row">
+      <div class="badge">🎲 GANADOR OFICIAL</div>
+      <div class="badge">✅ VERIFICADO</div>
+      <div class="badge">🎁 PREMIO DISPONIBLE</div>
+    </div>
+  </div>
+
+  <!-- FORMULARIO -->
+  <div class="form-card">
+    <h2>📋 Reclamar Premio</h2>
+    <p class="inst">Respondé las siguientes preguntas para confirmar tu premio.</p>
+
+    <!-- PREGUNTA 1 -->
+    <div class="question-block">
+      <div class="question-label">
+        <div class="q-num">1</div>
+        <!-- El texto de la pregunta se inyecta desde script.js -->
+        <span id="label1"></span>
+      </div>
+      <textarea id="respuesta1" placeholder="Escribí tu respuesta aquí..."></textarea>
+    </div>
+
+    <!-- PREGUNTA 2 -->
+    <div class="question-block">
+      <div class="question-label">
+        <div class="q-num">2</div>
+        <!-- El texto de la pregunta se inyecta desde script.js -->
+        <span id="label2"></span>
+      </div>
+      <textarea id="respuesta2" placeholder="Escribí tu respuesta aquí..."></textarea>
+    </div>
+
+    <button class="btn-reclamar" id="btnReclamar" onclick="reclamarPremio()">
+      🎁 RECLAMAR PREMIO
+    </button>
+  </div>
+
+  <div class="footer">© 2025 Roblox Sorteo Oficial · Powered with ❤️</div>
+</div>
+
+<!-- OVERLAY: PREMIO EN 24 HORAS -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <span class="s-icon">🎉</span>
+    <h2>¡Premio Reclamado!</h2>
+    <div class="s-sub">
+      Tus respuestas fueron recibidas correctamente.<br><br>
+      <span class="highlight">⏰ Tu premio llegará en las próximas 24 horas.</span><br><br>
+      Estate atento/a a tus mensajes.<br>
+      ¡Gracias por participar y felicidades! 🏆🎮
+    </div>
+    <div class="s-dismiss">Tocá en cualquier lugar para cerrar</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+/* ============================================================
+   VARIABLES Y RESET
+============================================================ */
+:root {
+  --rojo:    #e02020;
+  --rojo2:   #ff4444;
+  --amarillo:#FFD700;
+  --verde:   #4CAF50;
+  --fondo:   #0a0a1a;
+  --card:    #12122a;
+  --borde:   #2a2a55;
+  --texto:   #ffffff;
+  --subtexto:#aab0d4;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--fondo);
+  font-family: 'Nunito', sans-serif;
+  color: var(--texto);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ─── FONDO ANIMADO ─────────────────────────── */
+.bg-pattern {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(224,32,32,.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 80%, rgba(21,101,192,.22) 0%, transparent 55%),
+    repeating-linear-gradient(
+      45deg, transparent, transparent 60px,
+      rgba(255,255,255,.015) 60px,
+      rgba(255,255,255,.015) 61px
+    );
+  animation: bgPulse 6s ease-in-out infinite alternate;
+}
+@keyframes bgPulse {
+  from { opacity: .7; }
+  to   { opacity: 1; }
+}
+
+/* ─── CONFETTI ──────────────────────────────── */
+.confetti-container {
+  position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+}
+.piece {
+  position: absolute; top: -20px;
+  width: 10px; height: 10px;
+  opacity: 0; border-radius: 2px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: .3; }
+}
+
+/* ─── WRAPPER ───────────────────────────────── */
+.wrapper {
+  position: relative; z-index: 2;
+  max-width: 680px; margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+/* ─── LOGO ──────────────────────────────────── */
+.logo-bar {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 30px; justify-content: center;
+}
+.logo-box {
+  background: var(--rojo);
+  width: 52px; height: 52px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 0 #8b0000, 0 0 20px rgba(224,32,32,.5);
+  animation: logoBounce 2s ease-in-out infinite;
+}
+@keyframes logoBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.logo-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2rem; color: var(--rojo2);
+  text-shadow: 3px 3px 0 #8b0000; letter-spacing: 2px;
+}
+
+/* ─── BANNER GANADOR ────────────────────────── */
+.winner-banner {
+  background: linear-gradient(135deg, #1a1a3e 0%, #0d0d2b 100%);
+  border: 3px solid var(--amarillo);
+  border-radius: 20px; padding: 30px 24px 24px;
+  text-align: center; position: relative; overflow: hidden;
+  margin-bottom: 28px;
+  box-shadow: 0 0 40px rgba(255,215,0,.2), inset 0 0 60px rgba(255,215,0,.04);
+}
+.winner-banner::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(
+    transparent 0deg, rgba(255,215,0,.08) 60deg,
+    transparent 120deg, rgba(255,215,0,.05) 180deg,
+    transparent 240deg, rgba(255,215,0,.08) 300deg, transparent 360deg
+  );
+  animation: spin 12s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.trophy-icon {
+  font-size: 4.5rem; display: block;
+  animation: trophyPulse 1.5s ease-in-out infinite alternate;
+  position: relative; z-index: 1;
+  filter: drop-shadow(0 0 15px rgba(255,215,0,.8));
+}
+@keyframes trophyPulse {
+  from { transform: scale(1);    filter: drop-shadow(0 0 10px rgba(255,215,0,.6)); }
+  to   { transform: scale(1.08); filter: drop-shadow(0 0 25px rgba(255,215,0,1)); }
+}
+
+.felicidades-text {
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--amarillo);
+  position: relative; z-index: 1; margin: 10px 0 14px;
+  animation: textGlow 2s ease-in-out infinite alternate;
+}
+@keyframes textGlow {
+  from { text-shadow: 2px 2px 0 #8b6914, 0 0 15px rgba(255,215,0,.4); }
+  to   { text-shadow: 2px 2px 0 #8b6914, 0 0 30px rgba(255,215,0,.9); }
+}
+
+.winner-subtitle {
+  color: var(--subtexto); font-size: .95rem; font-weight: 700;
+  position: relative; z-index: 1; line-height: 1.6;
+}
+.winner-subtitle span { color: var(--amarillo); }
+
+.badge-row {
+  display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 16px; position: relative; z-index: 1;
+}
+.badge {
+  background: rgba(255,215,0,.12);
+  border: 1.5px solid rgba(255,215,0,.4);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: .8rem; font-weight: 800; color: var(--amarillo); letter-spacing: .5px;
+}
+
+/* ─── FORMULARIO ────────────────────────────── */
+.form-card {
+  background: var(--card); border: 2px solid var(--borde);
+  border-radius: 20px; padding: 28px 24px; margin-bottom: 20px;
+}
+.form-card h2 {
+  font-family: 'Fredoka One', cursive; font-size: 1.2rem;
+  color: var(--rojo2); margin-bottom: 6px; letter-spacing: .5px;
+}
+.form-card p.inst {
+  color: var(--subtexto); font-size: .88rem; margin-bottom: 22px; font-weight: 700;
+}
+
+.question-block { margin-bottom: 22px; }
+.question-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: .92rem; font-weight: 900; color: var(--texto); margin-bottom: 8px;
+}
+.q-num {
+  background: var(--rojo); color: #fff;
+  width: 24px; height: 24px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 900;
+  box-shadow: 0 3px 0 #8b0000; flex-shrink: 0;
+}
+
+textarea {
+  width: 100%; min-height: 90px;
+  background: #0d0d20; border: 2px solid var(--borde);
+  border-radius: 12px; color: var(--texto);
+  font-family: 'Nunito', sans-serif; font-size: .95rem;
+  font-weight: 700; padding: 12px 14px; resize: vertical;
+  transition: border-color .25s, box-shadow .25s; line-height: 1.5;
+}
+textarea::placeholder { color: #445; }
+textarea:focus {
+  outline: none; border-color: var(--rojo2);
+  box-shadow: 0 0 0 3px rgba(224,32,32,.2);
+}
+
+/* ─── BOTÓN ─────────────────────────────────── */
+.btn-reclamar {
+  width: 100%; padding: 18px;
+  background: linear-gradient(135deg, var(--rojo) 0%, #c0392b 100%);
+  color: #fff; border: none; border-radius: 14px;
+  font-family: 'Fredoka One', cursive; font-size: 1.4rem;
+  letter-spacing: 1px; cursor: pointer;
+  box-shadow: 0 6px 0 #8b0000, 0 10px 30px rgba(224,32,32,.35);
+  transition: transform .12s, box-shadow .12s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  position: relative; overflow: hidden;
+}
+.btn-reclamar:hover  { transform: translateY(-2px); box-shadow: 0 8px 0 #8b0000, 0 14px 35px rgba(224,32,32,.45); }
+.btn-reclamar:active { transform: translateY(4px);  box-shadow: 0 2px 0 #8b0000; }
+.btn-reclamar:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+.btn-reclamar::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,.15) 0%, transparent 60%);
+  border-radius: 14px;
+}
+
+/* ─── OVERLAY ÉXITO ─────────────────────────── */
+.success-overlay {
+  display: none; position: fixed; inset: 0; z-index: 100;
+  background: rgba(0,0,0,.88);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.success-overlay.show { display: flex; }
+
+.success-box {
+  background: linear-gradient(135deg, #12122a, #1a1a3e);
+  border: 3px solid var(--amarillo); border-radius: 24px;
+  padding: 44px 32px 36px; text-align: center;
+  max-width: 440px; width: 100%;
+  box-shadow: 0 0 80px rgba(255,215,0,.3);
+  animation: popIn .4s cubic-bezier(.175,.885,.32,1.275);
+  position: relative; overflow: hidden;
+}
+.success-box::before {
+  content: ''; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(transparent 0deg, rgba(255,215,0,.06) 60deg, transparent 120deg);
+  animation: spin 10s linear infinite;
+}
+@keyframes popIn {
+  from { transform: scale(.5); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+.success-box .s-icon {
+  font-size: 4rem; display: block;
+  position: relative; z-index: 1;
+  animation: trophyPulse 1.5s ease-in-out infinite alternate;
+}
+.success-box h2 {
+  font-family: 'Fredoka One', cursive; font-size: 2rem;
+  color: var(--amarillo); margin: 14px 0 10px;
+  position: relative; z-index: 1; text-shadow: 2px 2px 0 #8b6914;
+}
+.success-box .s-sub {
+  color: var(--subtexto); font-size: .97rem; font-weight: 700;
+  line-height: 1.8; position: relative; z-index: 1;
+}
+.success-box .s-sub .highlight {
+  color: var(--amarillo); font-size: 1.1rem; font-weight: 900;
+}
+.success-box .s-dismiss {
+  margin-top: 22px; font-size: .78rem; color: #445;
+  font-weight: 700; position: relative; z-index: 1; cursor: pointer;
+}
+.success-box .s-dismiss:hover { color: var(--subtexto); }
+
+/* ─── FOOTER ────────────────────────────────── */
+.footer { text-align: center; margin-top: 30px; color: #333555; font-size: .8rem; font-weight: 700; }
